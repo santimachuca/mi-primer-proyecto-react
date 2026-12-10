@@ -1,0 +1,68 @@
+[
+  {
+    "id": "colombia",
+    "name": "Colombia Huila",
+    "category": "cafes",
+    "origin": "Huila · Colombia",
+    "notes": "Caramelo, chocolate y naranja",
+    "description": "Café de especialidad de Huila. Tueste medio, cuerpo suave y un final dulce con notas cítricas. Presentación: 250 g en granos.",
+    "price": 8000,
+    "stock": 20,
+    "image": "/products/colombia.svg"
+  },
+  {
+    "id": "brasil",
+    "name": "Brasil Cerrado",
+    "category": "cafes",
+    "origin": "Cerrado · Brasil",
+    "notes": "Chocolate, nueces y dulzor natural",
+    "description": "Un café de cuerpo cremoso y acidez baja, ideal para espresso o para acompañar con leche. Tueste medio. Presentación: 250 g en granos.",
+    "price": 7500,
+    "stock": 18,
+    "image": "/products/brasil.svg"
+  },
+  {
+    "id": "peru",
+    "name": "Perú Cajamarca",
+    "category": "cafes",
+    "origin": "Cajamarca · Perú",
+    "notes": "Cacao, panela y frutos secos",
+    "description": "Cultivado en altura, con dulzor equilibrado y una taza delicada. Ideal para métodos de filtro. Tueste medio. Presentación: 250 g en granos.",
+    "price": 9000,
+    "stock": 12,
+    "image": "/products/peru.svg"
+  },
+  {
+    "id": "blend",
+    "name": "Blend de la casa",
+    "category": "cafes",
+    "origin": "Selección de Santi",
+    "notes": "Intenso, equilibrado y bien nuestro",
+    "description": "Nuestra mezcla para todos los días: una taza de sabor intenso, cuerpo redondo y final a chocolate. Presentación: 250 g de café molido.",
+    "price": 7000,
+    "stock": 25,
+    "image": "/products/blend.svg"
+  },
+  {
+    "id": "prensa",
+    "name": "Prensa francesa",
+    "category": "accesorios",
+    "origin": "Tu método favorito",
+    "notes": "Vidrio y acero · Capacidad de 600 ml",
+    "description": "Prepará un café con cuerpo y mucho aroma. Prensa de vidrio con filtro de acero, capacidad de 600 ml. Fácil de usar y de limpiar.",
+    "price": 22000,
+    "stock": 8,
+    "image": "/products/prensa.svg"
+  },
+  {
+    "id": "taza",
+    "name": "Taza Ritual",
+    "category": "accesorios",
+    "origin": "Colección Santi",
+    "notes": "Cerámica · Capacidad de 250 ml",
+    "description": "Una taza de cerámica para acompañar tu pausa favorita. Terminación en tono natural, capacidad de 250 ml. Incluye plato.",
+    "price": 6500,
+    "stock": 15,
+    "image": "/products/taza.svg"
+  }
+]

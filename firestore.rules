@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    function text(value, maximum) {
+      return value is string && value.size() > 0 && value.size() <= maximum;
+    }
+    function validItem(item) {
+      let product = get(/databases/$(database)/documents/products/$(item.id)).data;
+      return item.keys().hasAll(['id', 'name', 'price', 'quantity'])
+        && item.keys().hasOnly(['id', 'name', 'price', 'quantity'])
+        && item.id is string && item.name == product.name
+        && item.price is number && item.price == product.price
+        && item.quantity is int && item.quantity > 0 && item.quantity <= product.stock;
+    }
+    function itemAt(items, index) {
+      return items.size() <= index || validItem(items[index]);
+    }
+    function subtotal(items, index) {
+      return items.size() <= index ? 0 : items[index].price * items[index].quantity;
+    }
+    function idAt(items, index) {
+      return items.size() <= index ? index : items[index].id;
+    }
+    match /orders/{orderId} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['userId','email','buyer','items','total','createdAt'])
+        && request.resource.data.keys().hasOnly(['userId','email','buyer','items','total','createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.buyer.keys().hasAll(['name','phone','address','city','postalCode'])
+        && request.resource.data.buyer.keys().hasOnly(['name','phone','address','city','postalCode'])
+        && text(request.resource.data.buyer.name,100)
+        && text(request.resource.data.buyer.phone,30)
+        && text(request.resource.data.buyer.address,180)
+        && text(request.resource.data.buyer.city,100)
+        && text(request.resource.data.buyer.postalCode,20)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 8
+        && itemAt(request.resource.data.items,0) && itemAt(request.resource.data.items,1)
+        && itemAt(request.resource.data.items,2) && itemAt(request.resource.data.items,3)
+        && itemAt(request.resource.data.items,4) && itemAt(request.resource.data.items,5)
+        && itemAt(request.resource.data.items,6) && itemAt(request.resource.data.items,7)
+        && [idAt(request.resource.data.items,0),idAt(request.resource.data.items,1),idAt(request.resource.data.items,2),idAt(request.resource.data.items,3),idAt(request.resource.data.items,4),idAt(request.resource.data.items,5),idAt(request.resource.data.items,6),idAt(request.resource.data.items,7)].toSet().size() == 8
+        && request.resource.data.total == subtotal(request.resource.data.items,0) + subtotal(request.resource.data.items,1)
+          + subtotal(request.resource.data.items,2) + subtotal(request.resource.data.items,3)
+          + subtotal(request.resource.data.items,4) + subtotal(request.resource.data.items,5)
+          + subtotal(request.resource.data.items,6) + subtotal(request.resource.data.items,7);
+    }
+  }
+}
+
